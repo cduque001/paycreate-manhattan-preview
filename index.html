@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#031d18">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<title>Manhattan · From the rooftops to a dime</title>
+<title>Manhattan · The hot dog cart that lost money</title>
 <link rel="icon" href="data:,">
 <link rel="preload" href="assets/league-spartan-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/Lora-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
@@ -27,7 +27,7 @@ button:active,a:active{opacity:.78}
 #film{display:block;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16;height:auto;box-shadow:0 0 85px #0006;outline-offset:-3px}
 .hud{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:center}
 .hud button,.hud a,.hud input{pointer-events:auto}
-#play{position:absolute;top:61%;transform:translateY(-50%);border:1px solid #d3ffee8a;border-radius:100px;padding:7px 23px 7px 7px;display:flex;align-items:center;gap:14px;background:#042119ea;box-shadow:0 12px 45px #00140d66,inset 0 1px 2px #d9fff717;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+#play{position:absolute;top:46%;transform:translateY(-50%);border:1px solid #d3ffee8a;border-radius:100px;padding:7px 23px 7px 7px;display:flex;align-items:center;gap:14px;background:#042119ea;box-shadow:0 12px 45px #00140d66,inset 0 1px 2px #d9fff717;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
 .disc{border-radius:100%;background:var(--mint);width:clamp(56px,7.4vh,76px);aspect-ratio:1;display:grid;place-items:center;color:var(--ink);box-shadow:inset 0 1px 3px #eafffd,0 0 15px #7fffc217}
 .disc svg{width:46%;height:46%}
 .play-copy{display:grid;text-align:left;gap:5px;white-space:nowrap}
@@ -71,27 +71,27 @@ noscript{position:absolute;inset:0;display:grid;place-content:center;text-align:
 @media(max-height:520px){#play{top:52%;gap:9px;padding:5px 16px 5px 5px}.disc{width:44px}#label{font-size:18px}#runtime{font-size:13px}#controls{padding-top:16px;padding-bottom:max(4px,env(safe-area-inset-bottom))}.transport,#seek{height:31px;min-height:31px}.links a,.links button{height:38px}.switch button{min-height:30px}.load-copy h1{font-size:38px}.meter{margin-top:20px}}
 @media(max-height:310px){#play{top:42%}}
 </style>
-<script defer src="film.js"></script>
-<script defer src="player.js"></script>
+<script defer src="park.js"></script>
+<script defer src="park-player.js"></script>
 </head>
 <body>
-<main id="screen" aria-label="Manhattan, from the rooftops to a dime">
-  <audio id="audio" preload="auto" playsinline src="narration-review.m4a"></audio>
-  <canvas id="film" width="1080" height="1920" role="button" tabindex="-1" aria-label="Play film">Manhattan, from the rooftops to a dime. <a href="story.html#script">Read the script.</a></canvas>
+<main id="screen" aria-label="Manhattan, the hot dog cart that lost money">
+  <audio id="audio" preload="auto" playsinline src="park-story.m4a"></audio>
+  <canvas id="film" width="1080" height="1920" role="button" tabindex="-1" aria-label="Play film">Manhattan, the hot dog cart that lost money. <a href="notes.html#script">Read the script.</a></canvas>
   <div class="hud" id="hud" hidden>
     <button type="button" id="play" aria-label="Play film">
       <span class="disc" aria-hidden="true">
         <svg id="triangle" viewBox="0 0 32 32" fill="currentColor"><path d="M9 4.8Q9 2 11.5 3.5L29 14.4Q31.6 16 29 17.6L11.5 28.5Q9 30 9 27.2Z"/></svg>
         <svg id="again" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M5 13a11.7 11.7 0 1 1 2 11M5 5v8h8"/></svg>
       </span>
-      <span class="play-copy"><span id="label">Play film</span><span id="runtime">1:13 · Sound on</span></span>
+      <span class="play-copy"><span id="label">Play film</span><span id="runtime">1:03 · Sound on</span></span>
     </button>
     <div id="controls">
       <div class="control-box">
         <div class="transport">
           <span id="elapsed">0:00</span>
-          <input type="range" id="seek" aria-label="Film position" min="0" max="72.916667" step="0.01" value="0">
-          <span>1:13</span>
+          <input type="range" id="seek" aria-label="Film position" min="0" max="62.600" step="0.01" value="0">
+          <span>1:03</span>
         </div>
         <footer>
           <div class="picker">
@@ -102,7 +102,7 @@ noscript{position:absolute;inset:0;display:grid;place-content:center;text-align:
             </div>
           </div>
           <div class="links">
-            <a href="story.html#script">Script</a><a href="story.html#sources">Sources</a>
+            <a href="notes.html#script">Script</a><a href="notes.html#sources">Sources</a>
             <button type="button" id="expand" aria-label="Full screen" hidden>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path id="corners" d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg>
             </button>
@@ -114,13 +114,13 @@ noscript{position:absolute;inset:0;display:grid;place-content:center;text-align:
   <div id="loader">
     <div class="load-copy">
       <h1>Manhattan</h1>
-      <p>From the rooftops to a dime</p>
+      <p>The hot dog cart that lost money</p>
       <div class="meter" id="meter" role="progressbar" aria-label="Loading film" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="fill"></span></div>
       <span id="message">Loading film · 0%</span>
-      <div id="recovery" hidden><button type="button" id="retry">Try again</button><a href="story.html#script">Listen and read the script</a></div>
+      <div id="recovery" hidden><button type="button" id="retry">Try again</button><a href="notes.html#script">Listen and read the script</a></div>
     </div>
   </div>
-  <noscript>Turn on JavaScript to watch the film. <a href="narration-review.m4a">Listen to the narration</a></noscript>
+  <noscript>Turn on JavaScript to watch the film. <a href="park-story.m4a">Listen to the narration</a></noscript>
 </main>
 </body>
 </html>

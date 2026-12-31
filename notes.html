@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#031d18">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>The Hot Dog Cart That Lost Money · Script and sources</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/league-spartan-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/Lora-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Spartan;src:url("assets/league-spartan-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Lora;src:url("assets/Lora-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Lora;src:url("assets/Lora-SemiBoldItalic.ttf") format("truetype");font-weight:600;font-style:italic;font-display:swap}
+:root{color-scheme:dark;--ink:#031d18;--linen:#fffbed;--mint:#acffda;--rule:#bdf8df36;--gutter:clamp(18px,5vw,32px);--top:env(safe-area-inset-top,0px);background:var(--ink);color:var(--linen);font:430 19px/1.35 Spartan,Arial,sans-serif;-webkit-text-size-adjust:100%}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ol{margin:0}
+body{background:radial-gradient(ellipse at 75% 120px,#15533f,transparent 380px) no-repeat}
+.wrap{max-width:712px;margin:auto;padding-left:max(var(--gutter),env(safe-area-inset-left));padding-right:max(var(--gutter),env(safe-area-inset-right))}
+a{color:var(--mint);text-decoration:underline;text-decoration-color:#89e2bd8c;text-decoration-thickness:1px;text-underline-offset:.18em;touch-action:manipulation}
+a:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+a:active{opacity:.74}
+nav{position:sticky;top:0;padding-top:var(--top);z-index:1;background:#031d18f7;border-bottom:1px solid var(--rule)}
+nav .wrap,.row,.actions,footer{display:flex;align-items:center}
+nav .wrap{height:65px;gap:clamp(18px,5vw,32px)}
+nav a,.listen,footer a,.actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;gap:8px;font-size:17px;font-weight:560;line-height:1}
+nav a{color:var(--linen);text-decoration:none}
+.watch{margin-right:auto;padding:0 18px;border-radius:40px;background:var(--mint);color:var(--ink);font-weight:650}
+svg{flex:none;width:17px;height:17px;margin-top:-2px}
+.watch svg{width:14px}
+body:has(#sources:target) .sources,body:not(:has(#sources:target)) .script{color:var(--mint);text-decoration:underline;text-underline-offset:6px}
+section{scroll-margin-top:calc(66px + var(--top))}
+header{display:grid;grid-template-columns:60% 40%;align-items:center;padding-block:clamp(23px,5vw,34px);border-bottom:1px solid var(--rule)}
+header p{font-weight:650;font-size:clamp(12px,3.3vw,16px);color:var(--mint);letter-spacing:.095em;text-transform:uppercase;margin-bottom:10px}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;letter-spacing:-.04em;line-height:1.09}
+h1{font-size:clamp(26px,8.2vw,55px);letter-spacing:-.052em}
+h1 em{color:var(--mint)}
+header img{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 9px #00180e80)}
+.row,footer{justify-content:space-between;gap:10px}
+.row{padding:20px 0 8px}
+h2{font-size:clamp(28px,7vw,36px)}
+h3{font-size:21px;line-height:1.25;letter-spacing:-.028em}
+.listen{text-decoration:none}
+ol{padding:0;list-style:none}
+ol li{display:grid;grid-template-columns:3.1rem 1fr;padding:20px 0 17px;border-bottom:1px solid var(--rule)}
+time{padding-top:4px;color:var(--mint);font-weight:580;font-size:16px;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+ol p{margin-top:7px;color:#e0efe6}
+#sources{padding-top:28px}
+.actions{gap:8px 20px;flex-wrap:wrap;padding:12px 0 10px}
+.actions a{background:#0d352b;border:1px solid var(--rule);border-radius:9px;text-decoration:none;padding:0 13px;font-size:16px}
+.credits{font-size:18px;line-height:1.4;color:#e0efe6;overflow-wrap:anywhere}
+.credits h3{color:var(--linen);margin:26px 0 12px}
+.credits p,.credits ul{margin:14px 0}
+.credits ul{padding-left:18px}
+.credits li+li{margin-top:8px}
+.credits a{font-weight:520}
+footer{margin-top:28px;border-top:1px solid var(--rule);padding:16px 0 max(25px,env(safe-area-inset-bottom));flex-wrap:wrap}
+footer a{color:#c6ead9}
+@media (max-width:400px){.actions{gap:8px}.actions a{padding:0 9px}}
+@media (max-width:354px){nav .wrap{gap:14px}.watch{padding:0 12px}nav a,.listen,footer a{font-size:16px}.actions a{font-size:15px;padding:0 8px}ol li{grid-template-columns:2.75rem 1fr}}
+@media (hover:hover){a:hover{text-decoration:underline;text-decoration-color:currentColor}.watch:hover{background:var(--linen);text-decoration:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Film navigation">
+  <div class="wrap">
+    <a class="watch" href="./?v=park"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2Q3 0 5 1.3L14 7Q16 8 14 9L5 14.7Q3 16 3 14Z"/></svg>Watch film</a>
+    <a class="script" href="#script">Script</a>
+    <a class="sources" href="#sources">Sources</a>
+  </div>
+</nav>
+<main class="wrap">
+<section id="script" aria-labelledby="script-heading">
+  <header>
+    <div>
+      <p>Madison Square Park</p>
+      <h1>The hot dog<br>cart that<br><em>lost money</em></h1>
+    </div>
+    <img src="assets/park/cart.png" alt="" width="1254" height="1254" decoding="async" fetchpriority="low">
+  </header>
+  <div class="row">
+    <h2 id="script-heading">Script</h2>
+    <a href="park-story.m4a" class="listen"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12V9a8 8 0 0 1 16 0v3"/><rect x="2" y="10" width="4" height="8" rx="1.7"/><rect x="14" y="10" width="4" height="8" rx="1.7"/></svg>Listen to the film</a>
+  </div>
+  <ol role="list">
+<li>
+  <time datetime="PT0.0S">00:00</time>
+  <div><h3>The line</h3>
+  <p>A hundred people would line up at this Manhattan hot dog cart. And it still lost money. Danny Meyer had four people working that one cart. So why bring it back?</p></div>
+</li>
+<li>
+  <time datetime="PT9.1151S">00:09</time>
+  <div><h3>The art show</h3>
+  <p>In two thousand one, the cart was part of an art show in Madison Square Park. When the exhibit came down, the neighbors wanted their hot dog cart back.</p></div>
+</li>
+<li>
+  <time datetime="PT17.3184S">00:17</time>
+  <div><h3>An easy promise</h3>
+  <p>After two summers, Meyer was still losing money. So for summer number three, he promised the park every dollar of profit. Seemed like a safe bet. That summer, the cart turned a profit of seventy-five hundred dollars.</p></div>
+</li>
+<li>
+  <time datetime="PT28.5239S">00:28</time>
+  <div><h3>A new landlord</h3>
+  <p>Then Meyer gave the park a permanent burger stand. His team would run it, and the park would collect the rent.</p></div>
+</li>
+<li>
+  <time datetime="PT34.1827S">00:34</time>
+  <div><h3>The original stand</h3>
+  <p>You know that stand as Shake Shack. In twenty twenty-five, the company brought in over one point four billion dollars. And Meyer says that one stand pays the park nearly a million dollars a year in rent.</p></div>
+</li>
+<li>
+  <time datetime="PT45.1176S">00:45</time>
+  <div><h3>What do you keep?</h3>
+  <p>Remember that line at the hot dog cart? You could count every customer and still have no idea how much the owner kept. When customers pay you a hundred dollars by card, how much goes to processing fees? At PayCreate, we'll review your statement for free and see where your business could save. Comment PAYMENTS to learn more.</p></div>
+</li>
+  </ol>
+</section>
+<section id="sources" aria-labelledby="source-heading">
+  <h2 id="source-heading">Sources &amp; credits</h2>
+  <div class="actions" aria-label="Downloads">
+    <a href="park-sources.md" download><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Sources (.md)</a>
+    <a href="park-caption.txt" download><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Caption (.txt)</a>
+  </div>
+  <div class="credits">
+<p>Danny Meyer remembers <a href="https://www.morganstanley.com/insights/videos/exceptional-leaders/union-square-hospitality-group-founder-danny-meyer" rel="noreferrer">a hundred people in line</a> at the hot dog cart. <a href="https://www.sec.gov/Archives/edgar/data/1620533/000091205714000399/filename1.htm" rel="noreferrer">Shake Shack’s filing</a> traces it to a 2001 art project in Madison Square Park. Meyer told the <a href="https://www.publicartfund.org/wp-content/uploads/2019/06/PodcastScript_Episode02.pdf#page=5" rel="noreferrer">Public Art Fund</a> that neighbors asked for the cart back after the exhibit ended.</p>
+<p>On <a href="https://podcasts.whipscribe.com/the-learning-leader-show-with-ryan-hawk/708-danny-meyer-how-you-make-people-feel-the-founder-of-shake-shack-union" rel="noreferrer">The Learning Leader Show, episode 708</a> at 47:30, Meyer recalls four people staffing the cart and losses for two summers. He promised the third summer’s profits to Madison Square Park Conservancy. That summer the cart earned $7,500 in profit, by his account.</p>
+<p>Meyer says he gave the park the kiosk and his team ran the restaurant as tenants. <a href="https://madisonsquarepark.org/park/about-the-park/" rel="noreferrer">The park’s timeline</a> dates the first Shake Shack to 2004. Nearly $1 million a year is Meyer’s estimate of the original location’s rent. <a href="https://investor.shakeshack.com/press-releases/press-release-details/2026/Shake-Shack-Announces-Fourth-Quarter-and-Fiscal-Year-2025-Financial-Results/" rel="noreferrer">Shake Shack’s fiscal 2025 results</a> show $1,445.3 million in total company revenue. That figure covers the company as a whole.</p>
+<p>The receipt shows a cash purchase in 2010. The $100 question is for your business. Divide all your processing fees by your total card sales for the same month, then multiply by 100. That’s what you paid on average per $100 in card sales. <a href="https://www.paycreate.co/en" rel="noreferrer">PayCreate offers a free statement review</a>. Fees and potential savings depend on your terms. We don’t attribute the cart’s losses to card fees. PayCreate has no affiliation with Shake Shack.</p>
+<h3>Maps and illustrations</h3>
+<p>Map services and data available from U.S. Geological Survey, National Geospatial Program. The <a href="https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer" rel="noreferrer">Manhattan aerial</a> follows a simplified island outline from <a href="https://data.cityofnewyork.us/d/gthc-hcne" rel="noreferrer">NYC Planning’s Borough Boundaries</a>, release 26c. <a href="https://data.cityofnewyork.us/resource/64uk-42ks.json?%24select=version%2Cborough%2Csum%28numbldgs%29&amp;%24where=borough%3D%27MN%27&amp;%24group=version%2Cborough" rel="noreferrer">PLUTO 26v3</a> counted 45,517 buildings across Manhattan borough, including its other islands.</p>
+<p>We assembled, cropped and animated three levels of <a href="https://github.com/CityOfNewYork/nyc-geo-metadata/blob/main/Metadata/Metadata_AerialImagery.md" rel="noreferrer">2024 aerial imagery</a> around Madison Square Park, © City of New York, NYC Office of Technology and Innovation, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>. The building shapes and roof heights come from the same office’s <a href="https://data.cityofnewyork.us/d/5zhs-2jue" rel="noreferrer">Building Footprints</a> via NYC Open Data.</p>
+<p>The <a href="https://www.publicartfund.org/exhibitions/view/target-art-in-the-park-2001/" rel="noreferrer">Public Art Fund</a> describes Navin Rawanchaikul’s taxi-shaped canopies over benches. The cart, queue, workers, stand, hot dog, key and taxi canopy are original AI illustrations made with ImageGen. The illustrated people are fictional. The photographs show the park, restaurant and food in later years.</p>
+<h3>Photography</h3>
+<p>We cropped and reframed these photos for vertical video and added motion and text. The following seven images are licensed under <a href="https://creativecommons.org/licenses/by/2.0/" rel="noreferrer">CC BY 2.0</a>.</p>
+<ul><li>ozmafan, <a href="https://www.flickr.com/photos/ozmafan/3677900467" rel="noreferrer">from the shake shack line</a> and <a href="https://www.flickr.com/photos/ozmafan/3677903377" rel="noreferrer">shake shack</a> (2009).</li><li>Simon Doggett, <a href="https://www.flickr.com/photos/simondee/5033679542" rel="noreferrer">The View from the Queue</a>, <a href="https://www.flickr.com/photos/simondee/5033679882" rel="noreferrer">Waiting, waiting</a> and <a href="https://www.flickr.com/photos/simondee/5033680944" rel="noreferrer">Double Shack</a> (2010).</li><li>Violet Faversham, <a href="https://www.flickr.com/photos/45102477@N05/4506119395" rel="noreferrer">The line-up at Shake Shack</a> (2010).</li><li>m01229, <a href="https://commons.wikimedia.org/wiki/File:Shake_Shack_dinner_in_New_Haven_%2813922730448%29.jpg" rel="noreferrer">Shake Shack dinner in New Haven</a> (2014), a product photograph from Connecticut.</li></ul>
+<p>The 2008 kiosk photo, <a href="https://commons.wikimedia.org/wiki/File:The_Shake_Shack.JPG" rel="noreferrer">The Shake Shack</a> by Ehedaya, is in the public domain.</p>
+  </div>
+</section>
+<footer><a href="./?v=park">Back to film</a><a href="first-cut.html">Previous preview</a></footer>
+</main>
+</body>
+</html>
