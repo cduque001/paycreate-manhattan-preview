@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#031d18">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>How Shake Shack Started · Manhattan</title>
+<link rel="icon" href="data:,">
+<link rel="preload" href="assets/league-spartan-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/Lora-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:Spartan;src:url("assets/league-spartan-latin.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Lora;src:url("assets/Lora-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Lora;src:url("assets/Lora-SemiBoldItalic.ttf") format("truetype");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:"Archivo Black";src:url("assets/ArchivoBlack-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+:root{color-scheme:dark;--mint:#acffda;--linen:#fffbed;--ink:#031d18;--edge:rgba(194,255,220,.23);background:var(--ink);color:var(--linen);font:500 18px/1.2 Spartan,Arial,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,html{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+button,a,input,canvas{touch-action:manipulation;-webkit-tap-highlight-color:transparent;cursor:pointer}
+button,a{color:inherit;font:inherit;background:none;border:0;padding:0;text-decoration:none}
+button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+button:active,a:active{opacity:.78}
+#screen{position:relative;display:grid;place-items:center;isolation:isolate;width:100%;height:100vh;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#103b32,#041e19 61%,#021410);user-select:none;-webkit-user-select:none}
+#film{display:block;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16;height:auto;box-shadow:0 0 85px #0006;outline-offset:-3px}
+.hud{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:center}
+.hud button,.hud a,.hud input{pointer-events:auto}
+#play{position:absolute;top:46%;transform:translateY(-50%);border:1px solid #d3ffee8a;border-radius:100px;padding:7px 23px 7px 7px;display:flex;align-items:center;gap:14px;background:#042119ea;box-shadow:0 12px 45px #00140d66,inset 0 1px 2px #d9fff717;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.disc{border-radius:100%;background:var(--mint);width:clamp(56px,7.4vh,76px);aspect-ratio:1;display:grid;place-items:center;color:var(--ink);box-shadow:inset 0 1px 3px #eafffd,0 0 15px #7fffc217}
+.disc svg{width:46%;height:46%}
+.play-copy{display:grid;text-align:left;gap:5px;white-space:nowrap}
+#label{font-size:22px;letter-spacing:-.015em;line-height:1;font-weight:650}
+#runtime{display:block;font-size:15px;letter-spacing:.02em;color:#cbebdc;font-variant-numeric:tabular-nums;line-height:1}
+#controls{position:absolute;bottom:0;left:0;right:0;padding:48px max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:linear-gradient(transparent,rgba(1,17,14,.84) 41%,#021913)}
+.control-box{max-width:500px;margin:auto}
+.transport,footer,.links,.picker,.switch{display:flex;align-items:center}
+.transport{gap:12px;min-height:38px;line-height:1;font-weight:540;font-size:15px;font-variant-numeric:tabular-nums}
+.transport span{min-width:30px}
+.transport span:last-child{color:#c2d8d0;text-align:right}
+#seek{--played:0%;flex:1;min-width:0;appearance:none;-webkit-appearance:none;height:38px;padding:0;margin:0;cursor:pointer;background:transparent;touch-action:none}
+#seek::-webkit-slider-runnable-track{height:4px;border-radius:8px;background:linear-gradient(90deg,var(--mint) var(--played),#adcabe6e var(--played))}
+#seek::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border:1px solid #ddffed;border-radius:50%;background:var(--mint);box-shadow:0 1px 8px #022f26}
+#seek::-moz-range-track{height:4px;border-radius:8px;background:linear-gradient(90deg,var(--mint) var(--played),#adcabe6e var(--played))}
+#seek::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--mint)}
+footer{justify-content:space-between;gap:12px}
+.picker{gap:10px}
+.picker>span{color:#d2eae0;font-size:15px}
+.switch{background:#15362c;border-radius:30px;padding:3px;box-shadow:0 0 0 1px var(--edge)}
+.switch button{width:40px;min-height:34px;font-weight:620;border-radius:30px;font-size:17px;padding-top:2px}
+.switch [aria-pressed=true]{background:var(--mint);color:#073c2e}
+.links{gap:clamp(16px,4.5vw,28px);font-size:16px}
+.links a,.links button{display:grid;place-items:center;height:44px}
+.links button{width:34px;margin-left:-8px}
+.links svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#loader{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 70% 25%,#11503d,#062a22 50%,var(--ink) 85%)}
+.load-copy{width:min(83vw,420px);text-align:center}
+.load-copy h1{font:600 clamp(40px,11vw,65px)/1.04 Lora,Georgia,serif;letter-spacing:-.068em;margin:0}
+.load-copy p{font:italic 600 clamp(18px,4.7vw,26px)/1.3 Lora,Georgia,serif;color:var(--mint);letter-spacing:-.035em;margin:6px 0 0}
+.meter{height:3px;width:78%;margin:40px auto 14px;background:#5d887a78;border-radius:8px;overflow:hidden}
+#fill{display:block;width:0;height:100%;background:var(--mint)}
+#message{display:block;font-weight:520;font-size:17px;color:#d4eee4}
+#recovery{margin-top:22px}
+#retry{border-radius:40px;background:var(--mint);color:var(--ink);padding:13px 22px 10px;font-weight:650}
+#recovery a,noscript a{display:block;margin:20px 0 0;text-decoration:underline;text-underline-offset:4px}
+noscript{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:var(--ink)}
+@media(hover:hover){.links :is(button,a):hover,.switch [aria-pressed=false]:hover{color:var(--mint)}#play:hover{border-color:var(--mint);background:#052e25}}
+@media(max-width:360px){.picker{gap:6px}.picker>span{font-size:14px}.links{gap:12px;font-size:15px}.switch button{width:35px}.links button{margin-left:-4px}}
+@media(max-width:310px){.picker>span{display:none}}
+@media(max-height:520px){#play{top:52%;gap:9px;padding:5px 16px 5px 5px}.disc{width:44px}#label{font-size:18px}#runtime{font-size:13px}#controls{padding-top:16px;padding-bottom:max(4px,env(safe-area-inset-bottom))}.transport,#seek{height:31px;min-height:31px}.links a,.links button{height:38px}.switch button{min-height:30px}.load-copy h1{font-size:38px}.meter{margin-top:20px}}
+@media(max-height:310px){#play{top:42%}}
+</style>
+<script defer src="campbell.js"></script>
+<script defer src="campbell-player.js"></script>
+</head>
+<body>
+<main id="screen" aria-label="How Shake Shack started in Manhattan">
+  <audio id="audio" preload="auto" playsinline src="campbell.m4a"></audio>
+  <canvas id="film" width="1080" height="1920" role="button" tabindex="-1" aria-label="Play film">How Shake Shack started in Manhattan. <a href="final-notes.html#script">Read the script.</a></canvas>
+  <div class="hud" id="hud" hidden>
+    <button type="button" id="play" aria-label="Play film">
+      <span class="disc" aria-hidden="true">
+        <svg id="triangle" viewBox="0 0 32 32" fill="currentColor"><path d="M9 4.8Q9 2 11.5 3.5L29 14.4Q31.6 16 29 17.6L11.5 28.5Q9 30 9 27.2Z"/></svg>
+        <svg id="again" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M5 13a11.7 11.7 0 1 1 2 11M5 5v8h8"/></svg>
+      </span>
+      <span class="play-copy"><span id="label">Play film</span><span id="runtime">1:05 · Sound on</span></span>
+    </button>
+    <div id="controls">
+      <div class="control-box">
+        <div class="transport">
+          <span id="elapsed">0:00</span>
+          <input type="range" id="seek" aria-label="Film position" min="0" max="64.533" step="0.01" value="0">
+          <span>1:05</span>
+        </div>
+        <footer>
+          <div class="picker">
+            <span id="opening">Opening</span>
+            <div class="switch" role="group" aria-labelledby="opening">
+              <button id="opening-a" aria-pressed="true" aria-label="Opening A" type="button">A</button>
+              <button id="opening-b" aria-pressed="false" aria-label="Opening B" type="button">B</button>
+            </div>
+          </div>
+          <div class="links">
+            <a href="final-notes.html#script">Script</a><a href="final-notes.html#sources">Sources</a>
+            <button type="button" id="expand" aria-label="Full screen" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path id="corners" d="M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6"/></svg>
+            </button>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </div>
+  <div id="loader">
+    <div class="load-copy">
+      <h1>Shake Shack</h1>
+      <p>How it started in Manhattan</p>
+      <div class="meter" id="meter" role="progressbar" aria-label="Loading film" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="fill"></span></div>
+      <span id="message">Loading film · 0%</span>
+      <div id="recovery" hidden><button type="button" id="retry">Try again</button><a href="final-notes.html#script">Listen and read the script</a></div>
+    </div>
+  </div>
+  <noscript>Turn on JavaScript to watch the film. <a href="campbell.m4a">Listen to the narration</a></noscript>
+</main>
+</body>
+</html>
