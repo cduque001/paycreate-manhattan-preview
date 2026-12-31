@@ -11,3 +11,11 @@ The shops, prices and fees illustrate the math. They do not represent Essex Mark
 Aerial imagery from [The National Map](https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer). Map services and data available from U.S. Geological Survey, National Geospatial Program.
 
 The rooftop close-up uses the [2024 aerial survey](https://github.com/CityOfNewYork/nyc-geo-metadata/blob/main/Metadata/Metadata_AerialImagery.md), © City of New York, NYC Office of Technology and Innovation. We arranged the original tiles around [the market building](https://data.cityofnewyork.us/resource/5zhs-2jue.json?mappluto_bbl=1003527501) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+[Jim.henderson photographed the Essex Market entrance](https://commons.wikimedia.org/wiki/File:Essex_Market_across_Delancey_St_2021_jeh.jpg) in 2021 and [Magpieturtle photographed the interior](https://commons.wikimedia.org/wiki/File:Essex_Market_on_the_Lower_East_Side_in_NYC.jpg) in 2024. Both photos come from Wikimedia Commons under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We used masks, zooms and titles to frame the images for vertical video. The original files are unchanged.
+
+The close-ups illustrate the activities at the market. [Brooke Cagle photographed the latte](https://unsplash.com/photos/person-pouring-cup-of-coffee-in-white-ceramic-cup-X4RJG4aNi8o), [Gulom Nazarov the haircut](https://unsplash.com/photos/barber-trimming-hair-with-thinning-shears-DrG4V5skbMY) and [Dmytro Yarish the records](https://unsplash.com/photos/hands-sifting-through-vinyl-records-in-a-store-ogeQkALj3Hg). We used them under the [Unsplash License](https://unsplash.com/license). These images do not identify Essex Market vendors.
+
+The United States Mint’s [Roosevelt dime](https://commons.wikimedia.org/wiki/File:Dime_Obverse_13.png) and [Jefferson nickel](https://commons.wikimedia.org/wiki/File:Jefferson-Nickel-Unc-Obv.jpg) images are in the U.S. public domain. We cropped original ImageGen illustrations of the miniature market hall, two example shops, coffee cup and vinyl record for the animation. The miniature illustrates how vendors share space.
+
+The shoreline follows the largest land area in [NYC Planning’s borough boundaries](https://data.cityofnewyork.us/d/gthc-hcne), simplified for the map. The count covers the whole borough.
